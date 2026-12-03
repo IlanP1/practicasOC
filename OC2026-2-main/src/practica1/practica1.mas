@@ -1,0 +1,129 @@
+SWITCH,Input
+Store SELECTOR
+
+CASO1,LoadImmi 1
+Subt SELECTOR
+SkipCond 400
+JUMP CASO2
+JnS INPUT 
+Jump SWITCH
+
+CASO2,LoadImmi 2
+Subt SELECTOR
+SkipCond 400
+JUMP CASO3
+load A
+Subt B
+SkipCond 000
+JNS MUL 
+load R
+SkipCond 800
+JnS MUL2
+load R
+Output
+Jump SWITCH
+
+CASO3,LoadImmi 3
+Subt SELECTOR
+SkipCond 400
+Jump CASO4
+Jns DIV
+load C
+Output
+load R
+Output
+Jump SWITCH
+
+CASO4,LoadImmi 4
+subt SELECTOR
+SkipCond 400
+Jump SWITCH
+TERMINAR,halt
+
+
+INPUT, HEX 00
+//SCANF
+Input
+Store A 
+/SCANF
+Input
+Store B
+LoadImmi 0
+Store R
+Store I
+Store C
+JumpI INPUT
+
+MUL2, HEX 02
+LoadImmi 0
+Store R
+Store I
+FOR2, Load A
+Subt I
+SkipCond 800
+JumpI MUL2 
+load R
+Add B
+Store R
+LoadImmi 1
+Add I
+Store I
+Jump FOR2
+
+DIV, HEX 03
+load B
+SkipCond 800
+Jump SWITCH
+load A
+store R
+FOR3, Load A
+subt B
+Store A
+SkipCond 000
+jns ACUM
+Load A
+SkipCond 800
+JumpI DIV
+Jump FOR3
+ACUM, load A
+store R
+LoadImmi 1
+add C
+Store C
+JumpI ACUM
+
+
+
+MUL, HEX 0
+LoadImmi 0
+Store R
+Store I
+// i<b
+FOR, Load B
+Subt I
+SkipCond 800
+JumpI MUL 
+load R
+Add A
+Store R
+
+LoadImmi 1
+Add I
+Store I
+Jump FOR
+
+
+
+
+
+
+
+//int a,b,c;
+//int i = 0;
+//MAIN
+A, DEC 3
+B, DEC 5
+R, DEC 0 //MUL
+I, DEC 0 //MUL
+C, DEC 0
+SELECTOR, DEC 0
